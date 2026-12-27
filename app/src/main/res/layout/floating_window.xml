@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.pally.floatinginst.FloatingRootView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floatingRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_floating_window"
+    android:clipChildren="true"
+    android:clipToOutline="true"
+    android:elevation="12dp"
+    android:layoutDirection="ltr">
+
+    <!-- Main browser chrome + WebView content (Arabic RTL) -->
+    <LinearLayout
+        android:id="@+id/windowChrome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layoutDirection="rtl"
+        android:orientation="vertical">
+
+        <!-- Title Bar (42dp) -->
+        <LinearLayout
+            android:id="@+id/titleBar"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@color/bg_card"
+            android:gravity="center_vertical"
+            android:layoutDirection="locale"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:alpha="1.0"
+                android:background="@drawable/bg_header_control"
+                android:contentDescription="Menu"
+                android:padding="4dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_more" />
+
+            <ImageView
+                android:id="@+id/ivFavicon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Favicon"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_globe" />
+
+            <TextView
+                android:id="@+id/tvTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:text="@string/new_tab_title"
+                android:textColor="@color/text_primary"
+                android:textDirection="anyRtl"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnMinimize"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:alpha="1.0"
+                android:background="@drawable/bg_header_control"
+                android:contentDescription="Minimize"
+                android:padding="4dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_minimize" />
+
+            <ImageButton
+                android:id="@+id/btnMaximize"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:alpha="1.0"
+                android:background="@drawable/bg_header_control"
+                android:contentDescription="Maximize"
+                android:padding="4dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_maximize" />
+
+            <ImageButton
+                android:id="@+id/btnClose"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:alpha="1.0"
+                android:background="@drawable/bg_header_control"
+                android:contentDescription="@string/btn_close"
+                android:padding="4dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_close" />
+        </LinearLayout>
+
+        <!-- Collapsible Window Body -->
+        <LinearLayout
+            android:id="@+id/windowBody"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Address Row (44dp): '+' on left, URL field, 'انتقال' button -->
+            <LinearLayout
+                android:id="@+id/addressBar"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="1dp"
+                android:background="@drawable/bg_address_toolbar"
+                android:gravity="center_vertical"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <ImageButton
+                    android:id="@+id/btnNewTab"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_field"
+                    android:contentDescription="New Tab"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_add" />
+
+                <EditText
+                    android:id="@+id/etAddress"
+                    android:layout_width="0dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_field"
+                    android:hint="@string/url_hint"
+                    android:imeOptions="actionGo"
+                    android:inputType="textUri"
+                    android:maxLines="1"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_muted"
+                    android:textDirection="ltr"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnGo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_btn_primary"
+                    android:minWidth="0dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="@string/btn_go"
+                    android:textAllCaps="false"
+                    android:textColor="@color/bg_darker"
+                    android:textSize="12sp"
+                android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Compact browser navigation controls -->
+            <LinearLayout
+                android:id="@+id/navigationControls"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:background="@color/bg_card"
+                android:gravity="center_vertical"
+                android:layoutDirection="locale"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_header_control"
+                    android:contentDescription="@string/menu_back"
+                    android:enabled="false"
+                    android:padding="6dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_nav_back" />
+
+                <ImageButton
+                    android:id="@+id/btnForward"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_header_control"
+                    android:contentDescription="@string/menu_forward"
+                    android:enabled="false"
+                    android:padding="6dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_nav_forward" />
+
+                <ImageButton
+                    android:id="@+id/btnRefresh"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_header_control"
+                    android:contentDescription="@string/menu_reload"
+                    android:padding="6dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_nav_refresh" />
+
+                <ImageButton
+                    android:id="@+id/btnStopLoading"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/bg_header_control"
+                    android:contentDescription="@string/menu_stop_loading"
+                    android:padding="6dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_nav_stop" />
+
+                <ImageButton
+                    android:id="@+id/btnCloseActiveTab"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_header_control"
+                    android:contentDescription="@string/menu_close_tab"
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_close" />
+            </LinearLayout>
+
+            <!-- Tab Strip (34dp) -->
+            <HorizontalScrollView
+                android:id="@+id/tabScroll"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:background="@color/bg_darker"
+                android:fillViewport="false"
+                android:layoutDirection="rtl"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/tabContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp" />
+            </HorizontalScrollView>
+
+            <!-- Progress Bar (3dp) -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/progress_bar_horizontal"
+                android:visibility="invisible" />
+
+            <!-- WebView Container -->
+            <FrameLayout
+                android:id="@+id/webContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@color/bg_main" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Resize Grip (44dp) at bottom-right -->
+    <ImageView
+        android:id="@+id/resizeGrip"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|right"
+        android:alpha="0.72"
+        android:contentDescription="Resize"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_resize_grip" />
+
+    <ImageButton
+        android:id="@+id/moveHandle"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom|right"
+        android:layout_marginRight="48dp"
+        android:layout_marginBottom="2dp"
+        android:alpha="0.9"
+        android:background="@drawable/bg_header_control"
+        android:contentDescription="@string/move_window"
+        android:padding="8dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_move_window" />
+
+    <ImageView
+        android:id="@+id/resizeGripLeft"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|left"
+        android:alpha="0.72"
+        android:contentDescription="Resize from bottom left"
+        android:scaleX="-1"
+        android:scaleType="fitXY"
+        android:src="@drawable/ic_resize_grip" />
+
+    <!-- Fullscreen Video Container -->
+    <FrameLayout
+        android:id="@+id/fullscreenContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone" />
+
+</com.pally.floatinginst.FloatingRootView>

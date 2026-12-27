@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_main">#F4F6FA</color>
+    <color name="bg_darker">#E7EAF1</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_field">#EDF0F6</color>
+    <color name="primary">#168C78</color>
+    <color name="primary_dark">#11715F</color>
+    <color name="secondary">#6F61E8</color>
+    <color name="text_primary">#171A27</color>
+    <color name="text_muted">#5F6678</color>
+    <color name="danger">#D64563</color>
+    <color name="divider">#D8DDE8</color>
+    <color name="tab_inactive">#E9EDF4</color>
+    <color name="tab_active">#DCE3EF</color>
+</resources>
