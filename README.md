@@ -25,13 +25,14 @@ Floatly is an Android web browser that opens pages in movable, resizable floatin
 - Android Studio/SDK: Android API 34; minimum Android version: Android 8.0 (API 26).
 - JDK 17; the Gradle wrapper is included.
 - App ID: `app.floatinginst.browser`.
+- Side-by-side experimental package: `app.floatinginst.browser.experimental` (`app-experimental` module). It currently reuses the WebView engine and does not run Chrome extensions yet.
 - Current source version: `1.3.13` (version code `26`).
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. GitHub Actions runs the unit tests and builds APK artifacts for pushes and pull requests.
+The stable debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`; the separate experimental package is generated under `app-experimental/build/outputs/apk/debug/`. GitHub Actions runs the unit tests and builds both APKs for pushes and pull requests.
 
 ### Privacy
 
@@ -56,13 +57,14 @@ Floatly متصفح ويب لنظام Android يعرض الصفحات في نوا
 - Android SDK API 34؛ أقل إصدار مدعوم: Android 8.0 (API 26).
 - JDK 17؛ يتضمن المشروع Gradle Wrapper.
 - معرّف التطبيق: `app.floatinginst.browser`.
+- معرّف النسخة التجريبية القابلة للتثبيت بجوار النسخة الأساسية: `app.floatinginst.browser.experimental` (وحدة `app-experimental`). تستخدم حاليًا محرك WebView نفسه ولا تشغّل إضافات Chrome بعد.
 - إصدار المصدر الحالي: `1.3.13` (رقم الإصدار `26`).
 
 ```bash
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
-ينتج ملف التصحيح في `app/build/outputs/apk/debug/app-debug.apk`. يشغّل GitHub Actions اختبارات الوحدة ويبني ملفات APK عند الدفع إلى المستودع أو فتح طلب دمج.
+ينتج ملف النسخة الأساسية في `app/build/outputs/apk/debug/app-debug.apk`، وملف النسخة التجريبية في `app-experimental/build/outputs/apk/debug/`. يشغّل GitHub Actions اختبارات الوحدة ويبني النسختين عند الدفع إلى المستودع أو فتح طلب دمج.
 
 ### الخصوصية
 

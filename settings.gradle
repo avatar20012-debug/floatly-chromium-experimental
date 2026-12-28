@@ -16,3 +16,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "floating-inst"
 include ':app'
+include ':app-experimental'
+include ':floatly-webview-services'
