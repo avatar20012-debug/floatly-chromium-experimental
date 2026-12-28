@@ -2,6 +2,7 @@ package com.pally.floatinginst;
 
 import android.app.Activity;
 import android.content.ClipData;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -19,6 +20,11 @@ public final class FilePickerActivity extends Activity {
 
     private boolean delivered = false;
     private boolean allowMultiple = false;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleController.wrapForServices(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

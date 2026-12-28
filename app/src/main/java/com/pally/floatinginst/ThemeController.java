@@ -1,5 +1,6 @@
 package com.pally.floatinginst;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -11,6 +12,10 @@ public final class ThemeController {
     @SuppressWarnings("deprecation")
     public static void apply(Context context) {
         if (context == null) return;
+        if (!(context.getApplicationContext() instanceof FloatingInstApp)) {
+            if (context instanceof Activity) ((Activity) context).recreate();
+            return;
+        }
         Resources resources = context.getResources();
         Configuration config = new Configuration(resources.getConfiguration());
         String mode = AppPreferences.themeMode(context);

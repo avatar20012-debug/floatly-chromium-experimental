@@ -1,6 +1,7 @@
 package com.pally.floatinginst;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 
@@ -19,6 +20,11 @@ public final class PermissionActivity extends Activity {
 
     private int reqId = -1;
     private boolean delivered = false;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleController.wrapForServices(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

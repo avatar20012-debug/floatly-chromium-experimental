@@ -53,6 +53,11 @@ public final class DownloadService extends Service {
     }
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleController.wrapForServices(newBase));
+    }
+
+    @Override
     public void onCreate() {
         super.onCreate();
         runningInstance = this;

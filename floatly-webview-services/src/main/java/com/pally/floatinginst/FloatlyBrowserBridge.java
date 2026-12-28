@@ -12,6 +12,7 @@ public final class FloatlyBrowserBridge {
         if (context == null) {
             throw new IllegalArgumentException("context must not be null");
         }
+        FloatingInstApp.initializeServices(context);
         String target = url == null || url.trim().isEmpty()
                 ? AppPreferences.startPage(context)
                 : LinkRouter.normalizeInput(url);
@@ -23,6 +24,7 @@ public final class FloatlyBrowserBridge {
         if (context == null) {
             throw new IllegalArgumentException("context must not be null");
         }
+        FloatingInstApp.initializeServices(context);
         Intent intent = new Intent(context, MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP

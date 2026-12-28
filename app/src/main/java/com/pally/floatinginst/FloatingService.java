@@ -146,8 +146,14 @@ public final class FloatingService extends Service implements FloatingWindow.Hos
     }
 
     @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleController.wrapForServices(newBase));
+    }
+
+    @Override
     public void onCreate() {
         super.onCreate();
+        FloatingInstApp.initializeServices(this);
         runningInstance = this;
         windowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
         historyStore = new HistoryStore(this);
